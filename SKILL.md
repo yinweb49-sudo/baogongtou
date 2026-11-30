@@ -202,7 +202,7 @@ description: 包工头（baogongtou）：从需求到交付的一体化流程。
 
 | 角色 | 档位 | Claude Code | Codex | Antigravity（全 Gemini，目前为 Gemini 4） |
 |---|---|---|---|---|
-| 包工头 / 监理 | T1 前沿档 | Opus | Astra | 包工头：Gemini Carbon；监理：Gemini Argon |
+| 包工头 / 监理 | T1 前沿档 | Opus | Astra | Gemini Carbon |
 | 施工队 | T2 主力档 | Sonnet | Sol | Gemini Neon |
 | 验料员（可选） | T3 轻快档 | Haiku | Luna | Gemini Hydrogen |
 

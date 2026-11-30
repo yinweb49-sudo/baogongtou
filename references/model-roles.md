@@ -39,7 +39,7 @@
 
 | 档位 | Claude Code | Codex | Antigravity（全 Gemini，目前为 Gemini 4） |
 |---|---|---|---|
-| T1 前沿档（包工头 / 监理） | Opus | Astra | 包工头：Gemini Carbon（旗舰）；监理：Gemini Argon（独立周额度） |
+| T1 前沿档（包工头 / 监理） | Opus | Astra | Gemini Carbon（旗舰） |
 | T2 主力档（施工队） | Sonnet | Sol | Gemini Neon |
 | T3 轻快档（验料员） | Haiku | Luna | Gemini Hydrogen |
 
@@ -74,14 +74,14 @@
 
 ## 五、Antigravity 用法
 
-Antigravity 下**全部角色只用 Gemini**（目前为 Gemini 4 一代），按谷歌模型从旗舰往下依次分配：包工头 Carbon → 施工队 Neon → 验料员 Hydrogen，监理用 Argon（独立周额度池）。无需为每个项目复制角色文件。
+Antigravity 下**全部角色只用 Gemini**（目前为 Gemini 4 一代），只用 Carbon、Neon、Hydrogen 三个系列，按谷歌模型从旗舰往下依次分配：包工头 / 监理 Carbon → 施工队 Neon → 验料员 Hydrogen。无需为每个项目复制角色文件。
 
 - **包工头**：主会话选用 Gemini Carbon 系列最新一代（思考档 `High` / `XHigh`）。当前套餐用不了 Carbon 时，先告诉用户，由用户决定是否改用 Neon。
 - **查型号与实时额度**：开工前先调用 `swarm{action:"models", all:true}`，获取当前套餐实际可用的完整型号清单和各额度池的实时剩余百分比，按系列名挑最新一代派发，不必写死版本号。
 - **派子 agent（推荐用 `swarm` 精准指定模型）**：
   - 使用 `swarm{action:"add", name, model, brief}` 派活（由本 skill 显式指定模型，覆盖 `swarm` 默认继承主会话模型的行为）：
     - **施工队**：指定 Gemini Neon 最新一代（思考档 `Medium` / `High`）；并行改代码时给各自加上 `workspace:"share"`（独立工作副本），完工先合并回主工作区再 `kill`。
-    - **监理**：只读，优先指定 Gemini Argon 最新一代（`High`，独立周额度池），并在任务书里写死只读禁改代码；Argon 不可用时先告诉用户，由用户决定是否改用 Carbon。
+    - **监理**：只读，指定 Gemini Carbon 最新一代（`High`），并在任务书里写死只读禁改代码；Carbon 不可用时先告诉用户，由用户决定替代。
     - **验料员（可选）**：只读，指定 Gemini Hydrogen 最新一代（`Low` / `Medium`）。
   - **续派与收尾**：同一角色已有上下文时，直接通过 `post_message` `@角色名` 续派；空闲角色保持 `waiting` 不耗额度，不要频繁 `kill` 重建；确认改动已落回主工作区后再 `kill`。
   - **额度耗尽即停**：某角色触发限额时，不切到 Claude 等其他系列，也不自行换成别的 Gemini 型号；停下该角色（保持 `waiting`，保留上下文），告诉用户哪个角色、哪个额度池用完、预计何时恢复，等额度恢复后用 `post_message` 续派。

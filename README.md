@@ -92,7 +92,7 @@
 |---|---|---|---|---|
 | **Claude Code** | Opus | Sonnet | Haiku | 派活时写系列别名（`opus` / `sonnet` / `haiku`），自动对应最新一代 |
 | **OpenAI Codex** | Astra | Sol | Luna | 项目 `.codex/agents/` 下的角色文件（本仓库 `templates/codex-agents/` 提供） |
-| **Antigravity** | 包工头：Gemini Carbon；监理：Gemini Argon | Gemini Neon | Gemini Hydrogen | 全用 Gemini（目前为 Gemini 4），从旗舰往下按角色分配；施工时用 `swarm` 按角色精准指定型号，无需项目角色文件 |
+| **Antigravity** | Gemini Carbon | Gemini Neon | Gemini Hydrogen | 全用 Gemini（目前为 Gemini 4），从旗舰往下按角色分配；施工时用 `swarm` 按角色精准指定型号，无需项目角色文件 |
 
 - skill 里只写**模型系列名，不写版本号**，升级模型不会让施工卡住，见 `references/model-roles.md`。
 - Codex 若设成完全放开权限，不会替你拦危险操作；Antigravity 派活用的公共看板所有子 agent 都能看到。所以“哪些操作必须先问你”“凭据不交给子 agent、不写进看板”这些规则**写死在流程里**，不依赖工具兜底。
