@@ -87,7 +87,7 @@
 
 ## 七、新包工头开场提示词（用户开新窗口时粘贴）
 
-开新窗口用 <T1 系列，如 Opus / Astra / Gemini Neon>。<有额度要求时：建议等额度重置后再开。>
+开新窗口用 <T1 系列，如 Opus / Astra / Gemini Carbon>。<有额度要求时：建议等额度重置后再开。>
 
 ```
 /baogongtou

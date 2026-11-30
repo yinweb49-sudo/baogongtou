@@ -200,13 +200,13 @@ description: 包工头（baogongtou）：从需求到交付的一体化流程。
 
 **角色**（具体型号见 `model-roles.md` 对照表，换代只改表）：
 
-| 角色 | 档位 | Claude Code | Codex | Antigravity（跨系列错峰默认） |
+| 角色 | 档位 | Claude Code | Codex | Antigravity（全 Gemini，目前为 Gemini 4） |
 |---|---|---|---|---|
-| 包工头 / 监理 | T1 前沿档 | Opus | Astra | 包工头：Gemini Neon（Ultra：Carbon）；监理：Gemini Argon 或 Neon |
-| 施工队 | T2 主力档 | Sonnet | Sol | Claude Sonnet（错峰；额度不足切 Gemini Neon） |
+| 包工头 / 监理 | T1 前沿档 | Opus | Astra | 包工头：Gemini Carbon；监理：Gemini Argon |
+| 施工队 | T2 主力档 | Sonnet | Sol | Gemini Neon |
 | 验料员（可选） | T3 轻快档 | Haiku | Luna | Gemini Hydrogen |
 
-只写系列名，不写版本号：Claude Code 派活时写别名（`sonnet` / `opus` / `haiku`），自动对应最新一代；Codex 子 agent 靠项目 `.codex/agents/` 下的角色文件指定模型，开工时把 `templates/codex-agents/*.toml` 复制过去，按系列名填入当前最新型号（没有角色文件时 Codex 子 agent 会继承包工头的最强模型，额度消耗明显变大）；Antigravity 开工前用 `swarm{action:"models", all:true}` 现场查可用型号与剩余额度，用 `swarm` 按角色精准指定模型实现跨额度池错峰（`brief` 和看板全体可见，严禁放凭据；轻量速办可用 `invoke_subagent`）。
+只写系列名，不写版本号：Claude Code 派活时写别名（`sonnet` / `opus` / `haiku`），自动对应最新一代；Codex 子 agent 靠项目 `.codex/agents/` 下的角色文件指定模型，开工时把 `templates/codex-agents/*.toml` 复制过去，按系列名填入当前最新型号（没有角色文件时 Codex 子 agent 会继承包工头的最强模型，额度消耗明显变大）；Antigravity 开工前用 `swarm{action:"models", all:true}` 现场查可用型号与剩余额度，用 `swarm` 按角色精准指定模型，只用 Gemini、额度用完即停下等恢复，不换别家模型（`brief` 和看板全体可见，严禁放凭据；轻量速办可用 `invoke_subagent`）。
 
 **运行模式**：默认半自动（用户在场，要拍板的事按《待您决定》处理）。用户说“全自动模式”时，完整读取 `references/full-auto-mode.md`：先自检、一次讲清注意事项，用户回“确认开启”才进入。**视觉确认门槛未过时不能开启全自动**，要告诉用户原因：视觉是开发的底座和方向，不确认就可能全套返工；并引导用户先用半自动确认原型。
 
