@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="工地分工：业主、包工头、施工队、监理、验料员">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="工地分工：业主、包工头、施工队、审核员、监理、验料员">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10z" fill="#5B6573"/>
@@ -9,6 +9,7 @@
     <style>
       .sans { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif; }
       .card { fill: #1A1F26; stroke: #2E3540; stroke-width: 1.5; }
+      .card-hi { fill: #1A1F26; stroke: #3E4C5E; stroke-width: 1.5; }
       .flow { stroke-dasharray: 7 7; animation: flow 1.6s linear infinite; }
       .flow-rev { stroke-dasharray: 7 7; animation: flowrev 1.6s linear infinite; }
       @keyframes flow { to { stroke-dashoffset: -28; } }
@@ -18,75 +19,87 @@
     </style>
   </defs>
 
-  <rect width="1200" height="400" rx="20" fill="#12151A"/>
+  <rect width="1200" height="480" rx="20" fill="#12151A"/>
 
   <!-- 连线：业主 ⇄ 包工头 -->
   <g fill="none" stroke-width="2">
-    <line class="flow" x1="302" y1="182" x2="466" y2="182" stroke="#FF7A1A" marker-end="url(#arrO)"/>
-    <line class="flow-rev" x1="466" y1="218" x2="302" y2="218" stroke="#5B6573" marker-end="url(#arr)"/>
+    <line class="flow" x1="302" y1="222" x2="466" y2="222" stroke="#FF7A1A" marker-end="url(#arrO)"/>
+    <line class="flow-rev" x1="466" y1="258" x2="302" y2="258" stroke="#5B6573" marker-end="url(#arr)"/>
   </g>
   <g class="sans" font-size="13" text-anchor="middle">
-    <text x="384" y="170" fill="#FFB27A">说需求 · 拍板 · 试用反馈</text>
-    <text x="384" y="240" fill="#8B949E">大白话汇报 · 试用说明</text>
+    <text x="384" y="210" fill="#FFB27A">说需求 · 拍板 · 业务验收</text>
+    <text x="384" y="280" fill="#8B949E">大白话汇报 · 试用说明</text>
   </g>
 
-  <!-- 连线：包工头 → 三个子 agent -->
+  <!-- 连线：包工头 → 四个子 agent -->
   <g fill="none" stroke-width="2" stroke="#5B6573">
-    <path class="flow" d="M732 178 C 816 178, 816 85, 896 85" marker-end="url(#arr)"/>
-    <path class="flow" d="M732 200 L 896 200" marker-end="url(#arr)"/>
-    <path class="flow" d="M732 222 C 816 222, 816 315, 896 315" marker-end="url(#arr)"/>
+    <path class="flow" d="M732 208 C 816 208, 816 74, 886 74" marker-end="url(#arr)"/>
+    <path class="flow" d="M732 228 C 816 228, 816 184, 886 184" marker-end="url(#arr)"/>
+    <path class="flow" d="M732 252 C 816 252, 816 294, 886 294" marker-end="url(#arr)"/>
+    <path class="flow" d="M732 272 C 816 272, 816 404, 886 404" marker-end="url(#arr)"/>
   </g>
   <g fill="#12151A">
-    <rect x="752" y="102" width="108" height="20" rx="4"/>
-    <rect x="762" y="278" width="88" height="20" rx="4"/>
+    <rect x="752" y="100" width="102" height="20" rx="4"/>
+    <rect x="748" y="186" width="110" height="20" rx="4"/>
+    <rect x="752" y="274" width="102" height="20" rx="4"/>
+    <rect x="758" y="362" width="90" height="20" rx="4"/>
   </g>
   <g class="sans" font-size="13" text-anchor="middle" fill="#8B949E">
-    <text x="806" y="116">任务书 ⇄ 汇报</text>
-    <text x="814" y="192">审查 · 仲裁</text>
-    <text x="806" y="292">核对（可选）</text>
+    <text x="803" y="114">任务书 ⇄ 汇报</text>
+    <text x="803" y="200">审代码 · 修缺陷</text>
+    <text x="803" y="288">高风险 · 仲裁</text>
+    <text x="803" y="376">核对（可选）</text>
   </g>
 
   <!-- 业主 -->
   <g class="sans">
-    <rect class="card" x="60" y="146" width="240" height="108" rx="14"/>
-    <text x="84" y="186" font-size="22" font-weight="700" fill="#F3F4F6">业主</text>
-    <text x="136" y="186" font-size="14" fill="#8B949E">就是你</text>
-    <text x="84" y="216" font-size="13" fill="#C9D1D9">说需求 · 看样板间 · 拍板</text>
-    <text x="84" y="238" font-size="13" fill="#6E7681">只需看业务话和测试步骤</text>
+    <rect class="card" x="56" y="186" width="244" height="108" rx="14"/>
+    <text x="80" y="226" font-size="22" font-weight="700" fill="#F3F4F6">业主</text>
+    <text x="132" y="226" font-size="14" fill="#8B949E">就是你</text>
+    <text x="80" y="256" font-size="13" fill="#C9D1D9">说需求 · 看样板间 · 拍板 · 试用</text>
+    <text x="80" y="278" font-size="13" fill="#6E7681">大功能与长验证直接人工业务验收</text>
   </g>
 
   <!-- 包工头 -->
   <g class="sans">
-    <rect x="470" y="126" width="260" height="148" rx="16" fill="#1F1A15" stroke="#FF7A1A" stroke-width="2"/>
-    <rect class="pulse" x="462" y="118" width="276" height="164" rx="20" fill="none" stroke="#FF7A1A" stroke-width="2"/>
-    <text x="496" y="168" font-size="26" font-weight="800" fill="#FFFFFF">包工头</text>
-    <text x="580" y="166" font-size="13" fill="#FFB27A">主会话 · 最强档模型</text>
-    <text x="496" y="200" font-size="13" fill="#E6E8EB">谈需求 · 出图纸 · 排工期</text>
-    <text x="496" y="224" font-size="13" fill="#E6E8EB">派活 · 盯进度 · 跑手续</text>
-    <text x="496" y="248" font-size="13" fill="#8B949E">不写代码，只指挥和把关</text>
+    <rect x="470" y="166" width="260" height="148" rx="16" fill="#1F1A15" stroke="#FF7A1A" stroke-width="2"/>
+    <rect class="pulse" x="462" y="158" width="276" height="164" rx="20" fill="none" stroke="#FF7A1A" stroke-width="2"/>
+    <text x="496" y="208" font-size="26" font-weight="800" fill="#FFFFFF">包工头</text>
+    <text x="580" y="206" font-size="13" fill="#FFB27A">主会话 · 最强档模型</text>
+    <text x="496" y="240" font-size="13" fill="#E6E8EB">谈需求 · 出图纸 · 排工期</text>
+    <text x="496" y="264" font-size="13" fill="#E6E8EB">派活 · 打标签 · 跑手续 · 交接</text>
+    <text x="496" y="288" font-size="13" fill="#8B949E">不写代码 · 不审代码 · 不跑验收</text>
   </g>
 
   <!-- 施工队 -->
   <g class="sans">
-    <rect class="card" x="900" y="40" width="240" height="90" rx="14"/>
-    <text x="922" y="76" font-size="20" font-weight="700" fill="#F3F4F6">施工队</text>
-    <text x="992" y="75" font-size="12" fill="#8B949E">子 agent · 主力档</text>
-    <text x="922" y="106" font-size="13" fill="#C9D1D9">按图纸一期一期施工</text>
+    <rect class="card" x="890" y="32" width="256" height="84" rx="14"/>
+    <text x="912" y="66" font-size="20" font-weight="700" fill="#F3F4F6">施工队</text>
+    <text x="982" y="65" font-size="12" fill="#8B949E">子 agent · 主力档</text>
+    <text x="912" y="96" font-size="13" fill="#C9D1D9">按图纸施工，做到能编译能启动</text>
+  </g>
+
+  <!-- 审核员 -->
+  <g class="sans">
+    <rect class="card-hi" x="890" y="142" width="256" height="84" rx="14"/>
+    <text x="912" y="176" font-size="20" font-weight="700" fill="#F3F4F6">审核员</text>
+    <text x="982" y="175" font-size="12" fill="#FFB27A">同级独立 · 主力档</text>
+    <text x="912" y="206" font-size="13" fill="#C9D1D9">审代码 · 5分内验收 · 缺陷直接修</text>
   </g>
 
   <!-- 监理 -->
   <g class="sans">
-    <rect class="card" x="900" y="155" width="240" height="90" rx="14"/>
-    <text x="922" y="191" font-size="20" font-weight="700" fill="#F3F4F6">监理</text>
-    <text x="972" y="190" font-size="12" fill="#8B949E">子 agent · 最强档 · 只读</text>
-    <text x="922" y="221" font-size="13" fill="#C9D1D9">钱相关必审 · 争议仲裁</text>
+    <rect class="card" x="890" y="252" width="256" height="84" rx="14"/>
+    <text x="912" y="286" font-size="20" font-weight="700" fill="#F3F4F6">监理</text>
+    <text x="962" y="285" font-size="12" fill="#8B949E">子 agent · 最强档 · 只读</text>
+    <text x="912" y="316" font-size="13" fill="#C9D1D9">高风险必审 · 升级诊断 · 仲裁</text>
   </g>
 
   <!-- 验料员 -->
   <g class="sans">
-    <rect class="card" x="900" y="270" width="240" height="90" rx="14"/>
-    <text x="922" y="306" font-size="20" font-weight="700" fill="#F3F4F6">验料员</text>
-    <text x="992" y="305" font-size="12" fill="#8B949E">子 agent · 轻快档 · 可选</text>
-    <text x="922" y="336" font-size="13" fill="#C9D1D9">开工前核对图纸与现场</text>
+    <rect class="card" x="890" y="362" width="256" height="84" rx="14"/>
+    <text x="912" y="396" font-size="20" font-weight="700" fill="#F3F4F6">验料员</text>
+    <text x="982" y="395" font-size="12" fill="#8B949E">子 agent · 轻快档 · 可选</text>
+    <text x="912" y="426" font-size="13" fill="#C9D1D9">开工前核对图纸与现场</text>
   </g>
 </svg>

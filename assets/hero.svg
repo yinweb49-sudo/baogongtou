@@ -32,11 +32,11 @@
 
   <!-- 左侧文字 -->
   <g class="sans">
-    <text x="64" y="92" font-size="14" letter-spacing="3" fill="#FF7A1A" font-weight="600">AGENT SKILL · CLAUDE CODE / CODEX</text>
+    <text x="64" y="92" font-size="14" letter-spacing="3" fill="#FF7A1A" font-weight="600">AGENT SKILL · CLAUDE CODE / CODEX / ANTIGRAVITY</text>
     <text x="64" y="172" font-size="72" font-weight="800" fill="#F3F4F6">包工头</text>
     <text x="302" y="170" font-size="32" fill="#8B949E" font-weight="500">baogongtou</text>
     <text x="64" y="224" font-size="28" fill="#E6E8EB">像装修一样，把需求做到交付</text>
-    <text x="64" y="264" font-size="17" fill="#8B949E">谈需求 → 出图纸 → 样板间 → 分期施工 → 监理把关 → 试用交付</text>
+    <text x="64" y="264" font-size="17" fill="#8B949E">谈需求 → 出图纸 → 样板间 → 施工与独立审核 → 监理把关 → 试用交付</text>
 
     <g font-size="15" fill="#FFB27A">
       <rect x="64" y="294" width="140" height="34" rx="17" fill="#FF7A1A" fill-opacity="0.10" stroke="#FF7A1A" stroke-opacity="0.55"/>
