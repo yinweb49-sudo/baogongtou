@@ -93,7 +93,7 @@
 
 | 工具 | 包工头 / 监理（T1 前沿档） | 施工队 / 审核员（T2 主力档） | 验料员（T3 轻快档，可选） | 指定模型的方式 |
 |---|---|---|---|---|
-| **Claude Code** | Opus | Sonnet | Haiku | 派活时写系列别名（`opus` / `sonnet` / `haiku`），自动对应最新一代 |
+| **Claude Code** | Opus | Sonnet | Haiku | `~/.claude/agents/` 下的角色文件（本仓库 `templates/claude-agents/` 提供，装一次各项目通用），文件里写系列别名，自动对应最新一代 |
 | **OpenAI Codex** | Astra | Sol | Luna | 项目 `.codex/agents/` 下的角色文件（本仓库 `templates/codex-agents/` 提供） |
 | **Antigravity** | Gemini Carbon | Gemini Neon | Gemini Hydrogen | 全用 Gemini（目前为 Gemini 4），从旗舰往下按角色分配；施工时用 `swarm` 按角色精准指定型号，无需项目角色文件 |
 
@@ -116,6 +116,16 @@ git clone https://github.com/yinweb49-sudo/baogongtou.git ~/.claude/skills/baogo
 ```bash
 git submodule add https://github.com/yinweb49-sudo/baogongtou.git .claude/skills/baogongtou
 ```
+
+再装一次角色文件（施工队、审核员、监理、验料员；固定纪律写在里面，包工头派活时任务书就不用每次重复）：
+
+```bash
+mkdir -p ~/.claude/agents && cp ~/.claude/skills/baogongtou/templates/claude-agents/*.md ~/.claude/agents/
+```
+
+> Windows PowerShell：`New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\agents"; Copy-Item "$env:USERPROFILE\.claude\skills\baogongtou\templates\claude-agents\*.md" "$env:USERPROFILE\.claude\agents\"`
+>
+> 升级 skill 后角色文件有变化时，重新复制一次；复制后新开的会话才生效。
 
 ### Codex
 
@@ -285,6 +295,7 @@ baogongtou/
 │   ├── foreman-handoff-template.md       # 【施工】包工头工作记录与开场提示词
 │   ├── review-checklist.md               # 需求 / 提示词 / 施工评审清单
 │   └── project-profile-template.md       # 【新项目填这个】项目档案模板
+├── templates/claude-agents/              # Claude Code 角色文件：施工队 / 审核员 / 监理 / 验料员
 ├── templates/codex-agents/               # Codex 角色文件：施工队 / 审核员 / 监理 / 验料员
 └── examples/example-profile.md           # 填好的示例项目档案（虚构）
 ```

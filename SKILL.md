@@ -208,7 +208,7 @@ description: 包工头（baogongtou）：从需求到交付的一体化流程。
 | 施工队 / 审核员 | T2 主力档 | Sonnet | Sol | Gemini Neon |
 | 验料员（可选） | T3 轻快档 | Haiku | Luna | Gemini Hydrogen |
 
-只写系列名，不写版本号：Claude Code 派活时写别名（`sonnet` / `opus` / `haiku`），自动对应最新一代；Codex 子 agent 靠项目 `.codex/agents/` 下的角色文件指定模型，开工时把 `templates/codex-agents/*.toml` 复制过去，按系列名填入当前最新型号（没有角色文件时 Codex 子 agent 会继承包工头的最强模型，额度消耗明显变大）；Antigravity 开工前用 `swarm{action:"models", all:true}` 现场查可用型号与剩余额度，用 `swarm` 按角色精准指定模型，只用 Gemini、额度用完即停下等恢复，不换别家模型（`brief` 和看板全体可见，严禁放凭据；轻量速办可用 `invoke_subagent`）。
+只写系列名，不写版本号：Claude Code 先把 `templates/claude-agents/*.md` 复制到 `~/.claude/agents/`，按角色名（`bgt-crew` 等）派活，角色文件里已写好模型系列和固定纪律，没装时用通用子 agent 加系列别名（`sonnet` / `opus` / `haiku`）；Codex 子 agent 靠项目 `.codex/agents/` 下的角色文件指定模型，开工时把 `templates/codex-agents/*.toml` 复制过去，按系列名填入当前最新型号（没有角色文件时 Codex 子 agent 会继承包工头的最强模型，额度消耗明显变大）；Antigravity 开工前用 `swarm{action:"models", all:true}` 现场查可用型号与剩余额度，用 `swarm` 按角色精准指定模型，只用 Gemini、额度用完即停下等恢复，不换别家模型（`brief` 和看板全体可见，严禁放凭据；轻量速办可用 `invoke_subagent`）。
 
 **运行模式**：默认半自动（用户在场，要拍板的事按《待您决定》处理）。用户说“全自动模式”时，完整读取 `references/full-auto-mode.md`：先自检、一次讲清注意事项，用户回“确认开启”才进入。**视觉确认门槛未过时不能开启全自动**，要告诉用户原因：视觉是开发的底座和方向，不确认就可能全套返工；并引导用户先用半自动确认原型。
 
@@ -295,9 +295,10 @@ docs/<功能名称>/
     ├── README.md                  # 期次总览、门槛线、施工指挥基线
     ├── 期0-技术探针.md            # 仅技术可行性阻塞视觉时
     ├── 期1-前端原型与视觉确认.md  # 从无到有且有界面时必须，含本地预览确认门槛
-    └── 期N-*.md                   # 门槛线之后的后端 / 数据 / 集成期，与前端期一次写完
+    ├── 期N-*.md                   # 门槛线之后的后端 / 数据 / 集成期，与前端期一次写完；只写做什么、做成什么样，不写流程
+    └── 期N-交接.md                # 每期完成后单独写，约 60 行，下一期只读它
 ```
 
-Codex 项目另需 `.codex/agents/bgt_*.toml`（从本 skill 的 `templates/codex-agents/` 复制）。
+角色文件：Claude Code 用 `~/.claude/agents/bgt-*.md`（从 `templates/claude-agents/` 复制，装一次各项目通用），Codex 项目另需 `.codex/agents/bgt_*.toml`（从 `templates/codex-agents/` 复制）。
 
 项目没有样本文档时使用内置模板；有样本时只学习结构，不照抄旧路径、端口和过期技术事实。
