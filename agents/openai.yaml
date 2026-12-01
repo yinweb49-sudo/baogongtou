@@ -1,4 +1,4 @@
 interface:
   display_name: "包工头 · 从需求到交付"
-  short_description: "包工头带队：谈清需求出图纸排工期，施工队开发自测、关键节点审核员复查、高风险监理把关、大功能交你试用"
-  default_prompt: "Use $baogongtou to turn my idea into a traceable, phased specification, then act as the foreman (包工头) who dispatches subagent crews to build it phase by phase."
+  short_description: "包工头带队：一次定清业务与原型，过门槛按批展开；轻快档探路、按依赖独立副本并行、高风险监理把关、大功能交你试用"
+  default_prompt: "Use $baogongtou to turn my idea into a traceable specification with a visual prototype first, then act as the foreman (包工头) who dispatches subagent crews in parallel by dependency."
