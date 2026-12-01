@@ -78,6 +78,6 @@
     <text x="300" y="306" font-size="12" fill="#6E7681">当前会话亲自完成，不派子 agent</text>
     <path d="M625 248 v8 h515 v-8" fill="none" stroke="#3A434F" stroke-width="1.5"/>
     <text x="882" y="284" fill="#C9D1D9">阶段二 · 包工头施工</text>
-    <text x="882" y="306" font-size="12" fill="#6E7681">施工队开发、同级审核员独立审核修复、高风险监理把关</text>
+    <text x="882" y="306" font-size="12" fill="#6E7681">施工队开发自测、关键节点审核复查、高风险监理把关</text>
   </g>
 </svg>

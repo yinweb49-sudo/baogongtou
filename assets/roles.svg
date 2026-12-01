@@ -57,7 +57,7 @@
     <text x="80" y="226" font-size="22" font-weight="700" fill="#F3F4F6">业主</text>
     <text x="132" y="226" font-size="14" fill="#8B949E">就是你</text>
     <text x="80" y="256" font-size="13" fill="#C9D1D9">说需求 · 看样板间 · 拍板 · 试用</text>
-    <text x="80" y="278" font-size="13" fill="#6E7681">大功能与长验证直接人工业务验收</text>
+    <text x="80" y="278" font-size="13" fill="#6E7681">大功能完工时试用验收</text>
   </g>
 
   <!-- 包工头 -->
@@ -68,7 +68,7 @@
     <text x="580" y="206" font-size="13" fill="#FFB27A">主会话 · 最强档模型</text>
     <text x="496" y="240" font-size="13" fill="#E6E8EB">谈需求 · 出图纸 · 排工期</text>
     <text x="496" y="264" font-size="13" fill="#E6E8EB">派活 · 打标签 · 跑手续 · 交接</text>
-    <text x="496" y="288" font-size="13" fill="#8B949E">不写代码 · 不审代码 · 不跑验收</text>
+    <text x="496" y="288" font-size="13" fill="#8B949E">不写代码 · 不审代码</text>
   </g>
 
   <!-- 施工队 -->
@@ -76,15 +76,15 @@
     <rect class="card" x="890" y="32" width="256" height="84" rx="14"/>
     <text x="912" y="66" font-size="20" font-weight="700" fill="#F3F4F6">施工队</text>
     <text x="982" y="65" font-size="12" fill="#8B949E">子 agent · 主力档</text>
-    <text x="912" y="96" font-size="13" fill="#C9D1D9">按图纸施工，做到能编译能启动</text>
+    <text x="912" y="96" font-size="13" fill="#C9D1D9">按图纸施工，写完自己测</text>
   </g>
 
   <!-- 审核员 -->
   <g class="sans">
     <rect class="card-hi" x="890" y="142" width="256" height="84" rx="14"/>
     <text x="912" y="176" font-size="20" font-weight="700" fill="#F3F4F6">审核员</text>
-    <text x="982" y="175" font-size="12" fill="#FFB27A">同级独立 · 主力档</text>
-    <text x="912" y="206" font-size="13" fill="#C9D1D9">审代码 · 5分内验收 · 缺陷直接修</text>
+    <text x="982" y="175" font-size="12" fill="#FFB27A">关键节点 · 主力档</text>
+    <text x="912" y="206" font-size="13" fill="#C9D1D9">底座与完工复查 · 缺陷直接修</text>
   </g>
 
   <!-- 监理 -->
@@ -92,7 +92,7 @@
     <rect class="card" x="890" y="252" width="256" height="84" rx="14"/>
     <text x="912" y="286" font-size="20" font-weight="700" fill="#F3F4F6">监理</text>
     <text x="962" y="285" font-size="12" fill="#8B949E">子 agent · 最强档 · 只读</text>
-    <text x="912" y="316" font-size="13" fill="#C9D1D9">高风险必审 · 升级诊断 · 仲裁</text>
+    <text x="912" y="316" font-size="13" fill="#C9D1D9">高风险必审 · 诊断 · 仲裁</text>
   </g>
 
   <!-- 验料员 -->
