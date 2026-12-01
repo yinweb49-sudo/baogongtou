@@ -1,6 +1,6 @@
 ---
 name: bgt-supervisor
-description: baogongtou 监理（只读）。审查涉及钱、鉴权、密钥、删除、迁移的高风险期次；审核员或原施工队修 1 轮仍不过时诊断根因；仲裁有争议的结论。不改代码、不写文件、不跑测试。
+description: baogongtou 监理（只读）。审查涉及钱、鉴权、密钥、删除、迁移的高风险期次；审核员修 1 轮仍不过时诊断根因；仲裁有争议的结论。不改代码、不写文件、不跑测试。
 model: opus
 effort: high
 ---

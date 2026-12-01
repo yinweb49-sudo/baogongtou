@@ -19,7 +19,7 @@
 
 ## 三、施工中保护原有改动与敏感信息硬门槛
 
-1. **保护用户改动**：开工记录 `BASE_SHA` 和 `git status --short`，期初未提交改动视为用户资产不得混入或丢弃。禁用全仓破坏性命令（`git add .`、`git add -A`、`git stash`、`git reset --hard`、`git clean`、无路径 `git restore` 或 `git checkout -- .`）。**唯一例外**：测试改写受版本管理的指定文件时，允许精确执行 `git restore -- <具体路径>` 还原该单文件。
+1. **保护用户改动**：开工记录 `BASE_SHA` 和 `git status --short`，期初未提交改动视为用户资产不得混入或丢弃。禁用全仓破坏性命令（`git add .`、`git add -A`、`git stash`、`git reset --hard`、`git clean`、无路径 `git restore` 或 `git checkout -- .`）。**唯一例外**：测试改写受版本管理的指定文件、且该文件不在期初 `git status --short` 记录里时，允许精确执行 `git restore -- <具体路径>` 还原该单文件；期初就有改动的文件一律不还原，上报处理。
 2. **敏感信息硬门槛**：提交和推送前必须检查 `.env`、凭据、API Key、令牌、私钥、含口令连接串、带认证 URL 与日志截图。发现真实或高度疑似敏感信息**一律阻止**（不提供授权上传选项），只报路径和类型不打印值；已入历史的提醒立即吊销轮换，不擅自改写历史。
 
 ## 四、完成代码检查点与远程备份
