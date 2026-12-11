@@ -1,4 +1,4 @@
-# baogongtou v2.2.0
+# baogongtou v2.3.0
 # baogongtou · 验料员角色（T3 轻快档，只读，常规探查主力）
 # 复制到项目的 .codex/agents/（随仓库共享）或 ~/.codex/agents/（个人跨项目）。
 # model 是占位符：开工时由包工头按系列名（Luna）填入 Codex 当前可选的最新型号，见 references/model-roles.md 第四节。

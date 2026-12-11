@@ -1,4 +1,4 @@
-# baogongtou v2.2.0
+# baogongtou v2.3.0
 # baogongtou · 监理角色（T1 前沿档，只读）
 # 复制到项目的 .codex/agents/（随仓库共享）或 ~/.codex/agents/（个人跨项目）。
 # model 是占位符：开工时由包工头按系列名（Astra）填入 Codex 当前可选的最新型号，见 references/model-roles.md 第四节。
