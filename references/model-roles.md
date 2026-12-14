@@ -27,7 +27,7 @@
 - **包工头**：Opus 会话中触发。
 - **角色文件**：将 `templates/claude-agents/*.md` 复制到 `~/.claude/agents/`（跨项目推荐）或 `.claude/agents/`（随仓库）。文件已内置系列别名（`sonnet`/`opus`/`haiku`）、`effort` 思考档位（施工队默认 `medium`，复杂逻辑派活时可显式覆盖为 `high`；审核员 / 监理 `high`；验料员 `low`）和固定纪律。复制后新会话生效。
 - **派活与并行隔离**：用 `Agent` 工具指定 `subagent_type`（`bgt-crew` / `bgt-reviewer` / `bgt-supervisor` / `bgt-checker`）；**2 支以上并行改代码时必须传入 `isolation: "worktree"`**，各自在独立工作副本编译提交（副本的运行环境由包工头先备齐，见 `foreman-workflow.md` 第七节），完工后无冲突由包工头合并、有冲突派施工队解决。没装角色文件时用通用子 agent 指定 `model` 系列别名，并把对应角色正文贴在任务书末尾同时提醒安装。
-- **续派与用量**：已有上下文的短任务（两段派、走查快改）优先用 `SendMessage` 续派；监理查出的阻断项不续派原施工队，交全新审核员修；子 agent 交回通知中的耗时与 token 用量记入交接与工作记录。
+- **续派与用量**：续派用 `SendMessage`，什么时候续派、什么时候新派按 `foreman-workflow.md` 第四节第 3 条“续派还是新派”判断；子 agent 交回通知中的耗时与 token 用量记入交接与工作记录。
 - **状态文件**：施工队与审核员状态文件放会话临时目录（scratchpad）；**监理与验料员只读不写文件**。
 - **别名不可用 / 权限拦截**：别名不认通常因工具版本过旧，请用户升级；自动模式拦截线上操作时按 `foreman-workflow.md` 第九节切确认模式点允许。
 
@@ -37,7 +37,7 @@
 - **角色文件**：将 `templates/codex-agents/*.toml` 复制到 `.codex/agents/`（推荐随仓库）或 `~/.codex/agents/`。`model` 为占位符，开工时包工头核对 `/model` 可选列表，按系列名（Sol / Astra / Luna）填入最新完整型号并告知用户（不放角色文件时子 agent 会继承最强模型导致额度激增）。
 - **思考档位与沙箱**：`bgt_crew` 默认 `model_reasoning_effort = "medium"`（复杂期次可临时调 `high`）；`bgt_reviewer` 用 `high`；`bgt_supervisor` 用 `xhigh` 且 `sandbox_mode = "read-only"`；`bgt_checker` 用 `low` 且 `sandbox_mode = "read-only"`。**严禁要求只读沙箱角色写状态文件**，由其直接回传完整结论。勿给子 agent 设自动再委派的最高档（如 `ultra`）。
 - **并行隔离与并发上限**：并行派活前确认 `config.toml` 的 `[agents]` 并发上限够用；**并行改代码前由包工头用 `git worktree add` 建独立目录和分支并备齐运行环境（见 `foreman-workflow.md` 第七节）**，在各自任务书把独立副本路径写为仓库根。
-- **状态文件与续派**：可写角色状态文件放仓库外临时目录；当前版本支持对已有子 agent 追加指令时优先续派。
+- **状态文件与续派**：可写角色状态文件放仓库外临时目录；当前版本支持对已有子 agent 追加指令时，按 `foreman-workflow.md` 第四节第 3 条“续派还是新派”判断。
 
 ## 五、Antigravity 用法（双轨派工）
 
@@ -45,7 +45,7 @@ Antigravity 下**全部角色只用 Gemini**（Carbon / Neon / Hydrogen），按
 
 - **首选默认（原生一对一子 agent）**：适用于常规一对一施工、速办、只读监理与验料员（无公共看板广播冗余，且能从底层锁死只读）：
   - **角色复用**：在会话内用 `define_subagent` 一次定义 `bgt-crew` / `bgt-reviewer` / `bgt-supervisor` / `bgt-checker`（或将本仓库作为插件安装，通过插件 `agents/<name>.md` 预置），无需每次在任务书重贴固定纪律；**监理与验料员设 `EnableWriteTools: false`** 从工具层硬锁只读。
-  - **派活与并行隔离**：用 `invoke_subagent` 派活，**并行改代码时必须设 `Workspace: "share"`** 独立工作副本；续派用 `send_message` 传入已有 `conversationId`（监理查出的阻断项不续派原施工队，交全新审核员修）。注意原生子 agent 的 `Model` 参数为抽象档位（`pro` / `flash` / `flash_lite` / `inherit`），不能点名具体型号或查实时额度池。
+  - **派活与并行隔离**：用 `invoke_subagent` 派活，**并行改代码时必须设 `Workspace: "share"`** 独立工作副本；续派用 `send_message` 传入已有 `conversationId`（续派还是新派按 `foreman-workflow.md` 第四节第 3 条判断）。注意原生子 agent 的 `Model` 参数为抽象档位（`pro` / `flash` / `flash_lite` / `inherit`），不能点名具体型号或查实时额度池。
 - **按需启用（`swarm` 协作模式）**：仅在需要**精准点名具体 Gemini 型号、实时查看各额度池剩余百分比，或大规模多路并行看统一看板**时启用：
   - 开工前调用 `swarm{action:"models", all:true}` 查可用型号与实时剩余额度；
   - 用 `swarm{action:"add", name, model, workspace:"share", brief}` 指定对应型号派活（施工队 / 审核员 Neon、监理 Carbon、验料员 Hydrogen），并行改代码必带 `workspace:"share"`；空闲保持 `waiting` 不耗额度，完工合并回主工作区后再 `kill`；续派通过看板 `@角色名` 唤醒；
