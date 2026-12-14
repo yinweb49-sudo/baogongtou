@@ -5,7 +5,7 @@ description: 包工头（baogongtou）：从需求到交付的一体化流程。
 
 # 包工头（baogongtou）
 
-> 当前版本：**v2.5.0**（2026-12-14）· 更新记录见 `CHANGELOG.md`
+> 当前版本：**v2.6.0**（2026-12-14）· 更新记录见 `CHANGELOG.md`
 
 本 skill 是“需求发现与 AI 施工协议”。**主文件只做分诊、路由与硬红线，按当前阶段和当前工具只读对应参考文件的指定章节，严禁跨阶段全量预读。** 历史事故依据与设计演进保存在 `docs/DESIGN_NOTES.md`（仅人类维护阅读，运行时不读）。
 
@@ -36,7 +36,7 @@ description: 包工头（baogongtou）：从需求到交付的一体化流程。
 
 **开场声明（回复第一句固定输出）**：
 - 小活：`判断为小改动，未启动包工头，直接处理。`（可附一句理由）
-- 中活 / 大活：`已开启包工头模式 v2.5.0（当前阶段：速办派工 / 需求编写 / 包工头施工 / 接手 / 中途接入）`
+- 中活 / 大活：`已开启包工头模式 v2.6.0（当前阶段：速办派工 / 需求编写 / 包工头施工 / 接手 / 中途接入）`
 - 用户问“包工头现在是什么版本”时，直接回答本文件开头的当前版本号。
 
 ## 二、按阶段与工具精准路由（只读当下所需章节）
@@ -45,7 +45,7 @@ description: 包工头（baogongtou）：从需求到交付的一体化流程。
 |---|---|---|
 | 分诊为中活 | 速办派工 | 本文件第五节 + `references/dispatch-brief-template.md` 开头三条规矩与第五节 |
 | 小活或速办出现升级信号 / 用户说“转包工头” | 中途接入 | 本文件第六节（升完整流程时再读阶段一） |
-| 讨论完大活确认 / 写需求 / 整理原话 / 拆期 / 复审需求 | 阶段一：需求编写 | 本文件第四节 + 按需读：`project-profile-template.md`（若无档案）→ `raw-requirements-template.md`（标准/审计）→ `visual-first-workflow.md`（有新界面）→ `requirements-doc-template.md` → `phase-workload-planning.md` → `phase-prompt-template.md` → `git-backup-workflow.md` |
+| 讨论完大活确认 / 写需求 / 整理原话 / 拆期 / 复审需求 | 阶段一：需求编写 | 本文件第四节 + 按需读：`project-profile-template.md`（若无档案）→ `raw-requirements-template.md`（标准/审计）→ `reuse-scan.md`（全新大型需求）→ `visual-first-workflow.md`（有新界面）→ `requirements-doc-template.md` → `phase-workload-planning.md` → `phase-prompt-template.md` → `git-backup-workflow.md` |
 | 包工头模式 / 开工 / 从期 N 开工 | 阶段二：包工头施工 | 本文件第四节末 + `references/model-roles.md`（**只读一、二、六节 + 当前工具那一节**）+ `references/foreman-workflow.md`（按当前动作读对应章节） |
 | 写任务书 / 拍板弹窗 / 轮次交接 | 阶段二按需 | 分别只读 `dispatch-brief-template.md` 对应一节 / `pending-decisions-template.md` / `foreman-handoff-template.md` |
 | 全自动模式 / “我要离开，你自己做完” | 阶段二全自动 | `references/full-auto-mode.md`（**视觉确认门槛未过不得开启**） |
@@ -71,9 +71,10 @@ description: 包工头（baogongtou）：从需求到交付的一体化流程。
 1. **读项目档案**：依次找仓库根 / `.agents/` / `docs/` 下的 `requirements-profile.md`；找不到读 `CLAUDE.md` / `GEMINI.md` / `AGENTS.md` / `README.md`；需要摸清现有代码入口时派 T3 验料员只读探查。不存在的架构层 / 数据库 / 计费直接裁剪。
 2. **选文档强度**：`轻量`（目标明确低风险，关键证据内嵌主文档）、`标准`（新功能 / 多轮沟通 / 视觉确认，独立证据文件，零无归属）、`审计`（鉴权 / 计费 / 隐私 / 删除 / 迁移 / 合同，完整证据链与历史）。所有模式均须先做敏感信息脱敏（`[已脱敏：类型]`）。
 3. **建立证据与当前决策**：按 `references/raw-requirements-template.md` 分配 `U/P/A/E/D` 编号。标准 / 审计模式**完整收录**与需求有关的原话（含重复、情绪化、已被推翻的），宁可多收不许漏收；写主文档前先把反复强调、明确否定、前后矛盾三张表交用户看一眼，有阻塞冲突先问再写。主文档只引用编号；期次展开时原样引用本期承接的原话。
-4. **视觉先行与主需求文档**：有新界面或明显改流程时读 `references/visual-first-workflow.md`，否则读 `references/requirements-doc-template.md`。一次写清业务共识、范围、决策台账（唯一真相源）、交付包顺序、视觉门槛线与各期依赖关系；版本为 `v0.9 待视觉确认基线`（无界面豁免时直接 `v1.0`）。
-5. **分期规划与首批期次展开**：按 `references/phase-workload-planning.md` 与 `references/phase-prompt-template.md` 生成 `开发提示词/README.md` 与**下一批可立即开工的期次文档**（有视觉门槛时先写细期 0 / 期 1 原型；无门槛或过门槛后按批写细当前批次，涉及并行时先排代码契约底座期）。**需求承接闸门**：主文档里所有“已写入”的需求编号都要分到 README《交付包总览》某个交付包的“承接编号”列，未分配为零才算拆期完成（防止需求在拆期时遗留）。按 `references/git-backup-workflow.md` 做只读 Git 检查。
-6. **主力档只读自检并问开工**：用 T2 施工队角色派一次只读自检（任务书写明只读、不改文件、不提交，对照 `references/review-checklist.md` 只列不合格项，见 `dispatch-brief-template.md` 第二节；包工头不加载清单全文），修正偏差后交付文档，**问用户是否开工，不自动施工**。用户只要求写或评审文档时，规划写完整，但不擅自改产品代码。
+4. **复用摸底（仅限全新大型需求）**：从无到有的全新系统或功能模块，在写主文档和原型之前按 `references/reuse-scan.md` 快速摸一轮：问用户以前有没有做过业务逻辑相同的项目，包工头同时在 GitHub 快速搜一轮（搜索词只用通用业务词，不带项目名、公司名）。只有业务逻辑逐条吻合的才报给用户，**经用户同意后**优先复用或参考，结论记入决策台账；没找到就从 0 搭，不反复搜。中小型需求、在已有功能上迭代的不做。
+5. **视觉先行与主需求文档**：有新界面或明显改流程时读 `references/visual-first-workflow.md`，否则读 `references/requirements-doc-template.md`。一次写清业务共识、范围、决策台账（唯一真相源）、交付包顺序、视觉门槛线与各期依赖关系；版本为 `v0.9 待视觉确认基线`（无界面豁免时直接 `v1.0`）。
+6. **分期规划与首批期次展开**：按 `references/phase-workload-planning.md` 与 `references/phase-prompt-template.md` 生成 `开发提示词/README.md` 与**下一批可立即开工的期次文档**（有视觉门槛时先写细期 0 / 期 1 原型；无门槛或过门槛后按批写细当前批次，涉及并行时先排代码契约底座期）。**需求承接闸门**：主文档里所有“已写入”的需求编号都要分到 README《交付包总览》某个交付包的“承接编号”列，未分配为零才算拆期完成（防止需求在拆期时遗留）。按 `references/git-backup-workflow.md` 做只读 Git 检查。
+7. **主力档只读自检并问开工**：用 T2 施工队角色派一次只读自检（任务书写明只读、不改文件、不提交，对照 `references/review-checklist.md` 只列不合格项，见 `dispatch-brief-template.md` 第二节；包工头不加载清单全文），修正偏差后交付文档，**问用户是否开工，不自动施工**。用户只要求写或评审文档时，规划写完整，但不擅自改产品代码。
 
 ### 阶段二：包工头施工（用户确认开工后进入）
 1. **开工准备**：按 `references/model-roles.md` 确认当前工具角色配置与可用模型 → 派 T3 验料员查现场与核对文档差异 → 给出按交付包排列的分批计划（标出“底座期 → 并行扇出组”）→ 弹窗一次问清本批《待您决定》。
